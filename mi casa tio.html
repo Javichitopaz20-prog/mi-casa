@@ -1,0 +1,851 @@
+Mi casa · HTML
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#1B4332">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mi Casa">
+<title>Mi Casa</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --g1:#1B4332;--g2:#2D6A4F;--g3:#40916C;--g4:#52B788;--gp:#D8F3DC;
+  --r:#E63946;--rp:#FFE5E7;
+  --y:#F4A261;--yp:#FEF3E8;
+  --bg:#F7F6F2;--card:#FFFFFF;
+  --t1:#111;--t2:#555;--t3:#AAA;
+  --br:14px;--brs:8px;
+  --nh:64px;
+}
+html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--t1);overflow:hidden;-webkit-font-smoothing:antialiased}
+ 
+/* SCREENS */
+.scr{position:fixed;inset:0;display:none;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg)}
+.scr.on{display:flex}
+.has-nav{padding-bottom:var(--nh)}
+ 
+/* ONBOARDING */
+.onb{background:linear-gradient(160deg,var(--g1) 0%,var(--g2) 100%);color:#fff;align-items:center;justify-content:center;gap:0;padding:40px}
+.onb-emoji{font-size:72px;margin-bottom:16px;line-height:1}
+.onb-title{font-size:32px;font-weight:800;letter-spacing:-1px}
+.onb-sub{font-size:15px;opacity:.7;margin-top:8px;text-align:center;line-height:1.5}
+.onb-btn{margin-top:56px;background:#fff;color:var(--g1);border:none;padding:17px 56px;border-radius:50px;font-size:17px;font-weight:700;cursor:pointer;transition:transform .1s}
+.onb-btn:active{transform:scale(.97)}
+ 
+/* SETUP */
+.setup{padding:64px 24px 40px;position:relative}
+.back-btn{position:absolute;top:16px;left:12px;background:none;border:none;font-size:26px;cursor:pointer;color:var(--t2);padding:8px;line-height:1}
+.setup h2{font-size:26px;font-weight:800;letter-spacing:-.5px;margin-bottom:6px}
+.setup p{font-size:15px;color:var(--t2);margin-bottom:28px;line-height:1.5}
+.lbl{font-size:12px;font-weight:600;color:var(--t2);margin-bottom:6px;letter-spacing:.04em;text-transform:uppercase}
+.inp{width:100%;padding:14px 16px;border:1.5px solid #E0E0DA;border-radius:var(--br);font-size:17px;background:var(--card);color:var(--t1);outline:none;transition:border-color .2s;-webkit-appearance:none}
+.inp:focus{border-color:var(--g2)}
+.ig{margin-bottom:18px}
+.btn{width:100%;padding:16px;border-radius:var(--br);font-size:17px;font-weight:700;border:none;cursor:pointer;transition:transform .1s,opacity .15s;letter-spacing:-.2px}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--g2);color:#fff}
+.btn-o{background:var(--card);color:var(--g2);border:1.5px solid var(--g2)}
+.btn-d{background:var(--r);color:#fff}
+.btn+.btn{margin-top:10px}
+.mt8{margin-top:8px}.mt16{margin-top:16px}.mt24{margin-top:24px}.mt32{margin-top:32px}
+.dis{opacity:.35;pointer-events:none}
+ 
+/* HEADER */
+.hdr{background:var(--card);padding:56px 20px 14px;border-bottom:1px solid #EEEEE8;position:sticky;top:0;z-index:10}
+.hdr h1{font-size:22px;font-weight:800;letter-spacing:-.4px}
+.hdr .sub{font-size:13px;color:var(--t2);margin-top:3px}
+ 
+/* CONTENT */
+.cnt{padding:16px;flex:1}
+ 
+/* CARD */
+.crd{background:var(--card);border-radius:var(--br);border:1px solid #EEEEE8;overflow:hidden;margin-bottom:12px}
+ 
+/* SECTION LABEL */
+.slbl{font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;padding:0 2px}
+ 
+/* TASK ROW */
+.tr{display:flex;align-items:center;padding:14px 16px;gap:12px;cursor:pointer;transition:background .1s;position:relative}
+.tr:active{background:var(--bg)}
+.tr+.tr{border-top:1px solid #F0F0EA}
+.tcheck{width:24px;height:24px;border-radius:50%;border:2px solid #DDD;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .2s;color:#fff;font-weight:700}
+.tcheck.done{background:var(--g3);border-color:var(--g3)}
+.tcheck.wc{background:var(--y);border-color:var(--y)}
+.tcheck.ms{background:var(--r);border-color:var(--r)}
+.ti2{flex:1;min-width:0}
+.tn{font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn.s{text-decoration:line-through;color:var(--t3)}
+.tmr{display:flex;align-items:center;gap:6px;margin-top:3px;flex-wrap:wrap}
+.tt{font-size:12px;color:var(--t3)}
+.badge{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600;white-space:nowrap;flex-shrink:0}
+.bg-p{background:var(--gp);color:var(--g2)}
+.bg-y{background:var(--yp);color:#A05020}
+.bg-r{background:var(--rp);color:var(--r)}
+.bg-g{background:var(--gp);color:var(--g2)}
+.chev{color:var(--t3);font-size:18px;flex-shrink:0}
+ 
+/* AVATAR */
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex-shrink:0;font-size:13px}
+ 
+/* MINI AVATAR */
+.mav{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;color:#fff;flex-shrink:0}
+ 
+/* ALERT BANNER */
+.alert{background:var(--rp);border-radius:var(--br);padding:12px 16px;display:flex;align-items:center;gap:10px;margin-bottom:12px;cursor:pointer}
+.alert-t{flex:1;font-size:13px;color:#B52020;font-weight:600}
+ 
+/* STAT GRID */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.sc{background:var(--card);border-radius:var(--br);border:1px solid #EEEEE8;padding:16px}
+.sn{font-size:28px;font-weight:800;letter-spacing:-1px}
+.sl{font-size:12px;color:var(--t2);margin-top:4px}
+ 
+/* PROFILE */
+.pcrd{background:var(--card);border-radius:var(--br);border:1px solid #EEEEE8;padding:20px;display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.pcode{background:var(--gp);border-radius:var(--br);padding:16px;text-align:center;margin-bottom:14px}
+.pcode .code{font-size:34px;font-weight:800;color:var(--g1);letter-spacing:8px;margin:6px 0}
+.pcode p{font-size:12px;color:var(--t2)}
+ 
+/* USER ROW */
+.urow{display:flex;align-items:center;padding:13px 16px;gap:12px;cursor:pointer;transition:background .1s}
+.urow:active{background:var(--bg)}
+.urow+.urow{border-top:1px solid #F0F0EA}
+.urow.act{background:var(--gp)}
+ 
+/* MODAL */
+.mover{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.mover.on{display:flex}
+.msheet{background:var(--card);border-radius:20px 20px 0 0;width:100%;padding:20px 20px 32px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.mhandle{width:40px;height:4px;background:#E0E0DA;border-radius:2px;margin:0 auto 20px}
+.mtitle{font-size:19px;font-weight:800;letter-spacing:-.3px;margin-bottom:18px}
+ 
+/* SELECT */
+.sel{width:100%;padding:14px 16px;border:1.5px solid #E0E0DA;border-radius:var(--br);font-size:16px;background:var(--card);color:var(--t1);outline:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.sel:focus{border-color:var(--g2)}
+.selw{position:relative}
+.selw::after{content:'▾';position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--t3);pointer-events:none;font-size:14px}
+ 
+/* COLOR CHIPS */
+.cgrid{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.cc{width:38px;height:38px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:all .15s}
+.cc.sel2{border-color:var(--t1);transform:scale(1.18)}
+ 
+/* FAB */
+.fab{position:fixed;bottom:calc(var(--nh) + 14px);right:16px;width:54px;height:54px;background:var(--g2);border-radius:50%;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;z-index:20;font-size:26px;color:#fff;box-shadow:0 4px 20px rgba(45,106,79,.4);transition:transform .15s}
+.fab:active{transform:scale(.92)}
+ 
+/* HIST BAR */
+.hbw{flex:1;height:6px;background:#EEEDE8;border-radius:6px;overflow:hidden}
+.hb{height:100%;border-radius:6px;transition:width .5s}
+ 
+/* TIME ROW */
+.trow{display:flex;gap:10px}
+.trow .ig{flex:1}
+ 
+/* CONFIRM BTNS */
+.cbrow{display:flex;gap:8px;margin-top:14px}
+.cbrow .btn{padding:13px;font-size:15px}
+ 
+/* VOTE */
+.vi{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:14px}
+.vi+.vi{border-top:1px solid #F0F0EA}
+ 
+/* EMPTY */
+.empty{text-align:center;padding:52px 24px;color:var(--t3)}
+.ei{font-size:52px;margin-bottom:12px}
+.empty p{font-size:15px;line-height:1.5}
+ 
+/* DAY SECTION */
+.ds{margin-bottom:20px}
+.dlbl{font-size:12px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;padding:0 2px}
+.dlbl.hoy{color:var(--g2)}
+ 
+/* DIVIDER */
+.div{height:1px;background:#F0F0EA;margin:14px 0}
+ 
+/* MEMBER CARD */
+.mcrd{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;transition:background .1s}
+.mcrd+.mcrd{border-top:1px solid #F0F0EA}
+.mi2{flex:1}
+.mn{font-size:16px;font-weight:600}
+.ms2{font-size:13px;color:var(--t2);margin-top:2px}
+.mpct{font-size:18px;font-weight:800;color:var(--g2)}
+ 
+/* ADMIN ROW */
+.ar{display:flex;align-items:center;padding:13px 16px;gap:12px}
+.ar+.ar{border-top:1px solid #F0F0EA}
+.ai{flex:1;min-width:0}
+.an{font-size:15px;font-weight:500}
+.am{font-size:12px;color:var(--t2);margin-top:2px}
+.del{background:var(--rp);border:none;color:var(--r);padding:7px 13px;border-radius:var(--brs);font-size:13px;cursor:pointer;font-weight:600}
+ 
+/* BOTTOM NAV */
+#bnav{position:fixed;bottom:0;left:0;right:0;height:var(--nh);background:var(--card);border-top:1px solid #EEEEE8;display:none;align-items:center;justify-content:space-around;padding-bottom:env(safe-area-inset-bottom,0px);z-index:100}
+#bnav.on{display:flex}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;padding:8px 4px;color:var(--t3);transition:color .15s}
+.nb.act{color:var(--g2)}
+.ni{font-size:22px;line-height:1;position:relative;display:inline-block}
+.nl{font-size:10px;font-weight:600}
+.ndot{width:7px;height:7px;background:var(--r);border-radius:50%;position:absolute;top:-1px;right:-3px;display:none;border:1.5px solid var(--card)}
+.ndot.on{display:block}
+ 
+/* JOIN ERROR */
+.jerr{color:var(--r);font-size:13px;text-align:center;margin-top:8px;display:none}
+ 
+/* CHOICE CARDS */
+.choice{display:flex;flex-direction:column;gap:12px}
+.chcard{background:var(--card);border:1.5px solid #E0E0DA;border-radius:var(--br);padding:20px;cursor:pointer;transition:border-color .15s,transform .1s;text-align:left}
+.chcard:active{transform:scale(.98)}
+.chcard:hover{border-color:var(--g2)}
+.chcard .ch-ico{font-size:32px;margin-bottom:10px}
+.chcard .ch-title{font-size:17px;font-weight:700;margin-bottom:4px}
+.chcard .ch-sub{font-size:13px;color:var(--t2);line-height:1.4}
+ 
+/* TAG */
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600}
+</style>
+</head>
+<body>
+ 
+<!-- ── WELCOME ── -->
+<div id="s-welcome" class="scr on onb">
+  <div class="onb-emoji">🏡</div>
+  <div class="onb-title">Mi Casa</div>
+  <div class="onb-sub">Organiza las tareas del hogar.<br>Justo y transparente para todos.</div>
+  <button class="onb-btn" onclick="go('s-name')">Empezar</button>
+</div>
+ 
+<!-- ── NOMBRE ── -->
+<div id="s-name" class="scr setup">
+  <button class="back-btn" onclick="go('s-welcome')">←</button>
+  <h2>¿Cómo te llamas?</h2>
+  <p>Así te verán los demás integrantes del hogar</p>
+  <div class="ig">
+    <div class="lbl">Tu nombre</div>
+    <input class="inp" id="inp-name" type="text" placeholder="Ej. Mamá, Carlos, Sofía…" maxlength="20" oninput="chkName()">
+  </div>
+  <div class="ig">
+    <div class="lbl">Tu color</div>
+    <div class="cgrid" id="cgrid"></div>
+  </div>
+  <button class="btn btn-p mt24 dis" id="btn-name" onclick="doSaveName()">Continuar →</button>
+</div>
+ 
+<!-- ── CHOICE ── -->
+<div id="s-choice" class="scr setup">
+  <button class="back-btn" onclick="go('s-name')">←</button>
+  <h2>Tu hogar</h2>
+  <p>¿Es la primera vez, o ya existe un hogar al que unirte?</p>
+  <div class="choice">
+    <div class="chcard" onclick="go('s-create')">
+      <div class="ch-ico">🏡</div>
+      <div class="ch-title">Crear nuevo hogar</div>
+      <div class="ch-sub">Serás el administrador y podrás asignar tareas a todos</div>
+    </div>
+    <div class="chcard" onclick="go('s-join')">
+      <div class="ch-ico">🔑</div>
+      <div class="ch-title">Unirme a un hogar</div>
+      <div class="ch-sub">Introduce el código de 4 letras que te pasó el administrador</div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ── CREAR HOGAR ── -->
+<div id="s-create" class="scr setup">
+  <button class="back-btn" onclick="go('s-choice')">←</button>
+  <h2>Nombre del hogar</h2>
+  <p>Ponle el nombre a tu casa, puede ser divertido</p>
+  <div class="ig">
+    <div class="lbl">Nombre del hogar</div>
+    <input class="inp" id="inp-hname" type="text" placeholder="Ej. Casa Ramírez, Nuestro Nido…" maxlength="30" oninput="chkHName()">
+  </div>
+  <button class="btn btn-p mt24 dis" id="btn-create" onclick="doCreate()">Crear hogar ✓</button>
+</div>
+ 
+<!-- ── UNIRSE ── -->
+<div id="s-join" class="scr setup">
+  <button class="back-btn" onclick="go('s-choice')">←</button>
+  <h2>Únete al hogar</h2>
+  <p>Pídele el código de 4 letras al administrador de tu casa</p>
+  <div class="ig">
+    <div class="lbl">Código del hogar</div>
+    <input class="inp" id="inp-code" type="text" placeholder="CASA" maxlength="4"
+      style="text-transform:uppercase;letter-spacing:8px;font-size:28px;text-align:center;font-weight:800"
+      oninput="chkCode()">
+  </div>
+  <div class="jerr" id="jerr">Código no encontrado. Verifica con el administrador.</div>
+  <button class="btn btn-p mt24 dis" id="btn-join" onclick="doJoin()">Unirme al hogar →</button>
+</div>
+ 
+<!-- ══ APP SCREENS ══ -->
+ 
+<!-- HOME -->
+<div id="s-home" class="scr has-nav">
+  <div class="hdr">
+    <h1 id="home-h1">Mis tareas</h1>
+    <div class="sub" id="home-sub"></div>
+  </div>
+  <div class="cnt" id="home-cnt"></div>
+</div>
+ 
+<!-- HOGAR -->
+<div id="s-house" class="scr has-nav">
+  <div class="hdr">
+    <h1 id="house-h1">Mi hogar</h1>
+    <div class="sub" id="house-sub"></div>
+  </div>
+  <div class="cnt" id="house-cnt"></div>
+</div>
+ 
+<!-- ADMIN -->
+<div id="s-admin" class="scr has-nav">
+  <div class="hdr">
+    <h1>Gestionar tareas</h1>
+    <div class="sub">Esta semana · Solo tú ves esto</div>
+  </div>
+  <div class="cnt" id="admin-cnt"></div>
+  <button class="fab" onclick="openAddTask()">+</button>
+</div>
+ 
+<!-- HISTORIAL -->
+<div id="s-history" class="scr has-nav">
+  <div class="hdr">
+    <h1>Historial</h1>
+    <div class="sub" id="hist-sub"></div>
+  </div>
+  <div class="cnt" id="hist-cnt"></div>
+</div>
+ 
+<!-- PERFIL -->
+<div id="s-profile" class="scr has-nav">
+  <div class="hdr">
+    <h1>Perfil</h1>
+  </div>
+  <div class="cnt" id="prof-cnt"></div>
+</div>
+ 
+<!-- ══ MODALS ══ -->
+ 
+<!-- TASK DETAIL -->
+<div id="m-task" class="mover" onclick="closeMod('m-task',event)">
+  <div class="msheet">
+    <div class="mhandle"></div>
+    <div id="m-task-body"></div>
+  </div>
+</div>
+ 
+<!-- ADD TASK -->
+<div id="m-add" class="mover" onclick="closeMod('m-add',event)">
+  <div class="msheet">
+    <div class="mhandle"></div>
+    <div class="mtitle">Nueva tarea</div>
+    <div class="ig">
+      <div class="lbl">Tarea</div>
+      <input class="inp" id="at-name" type="text" placeholder="Ej. Barrer la cocina" maxlength="40">
+    </div>
+    <div class="ig">
+      <div class="lbl">Área de la casa</div>
+      <div class="selw">
+        <select class="sel" id="at-area">
+          <option>Cocina</option><option>Sala</option><option>Baño</option>
+          <option>Recámara</option><option>Patio / Jardín</option>
+          <option>Lavandería</option><option>General</option>
+        </select>
+      </div>
+    </div>
+    <div class="ig">
+      <div class="lbl">Asignar a</div>
+      <div class="selw"><select class="sel" id="at-who"></select></div>
+    </div>
+    <div class="ig">
+      <div class="lbl">Día de la semana</div>
+      <div class="selw">
+        <select class="sel" id="at-day">
+          <option value="1">Lunes</option><option value="2">Martes</option>
+          <option value="3">Miércoles</option><option value="4">Jueves</option>
+          <option value="5">Viernes</option><option value="6">Sábado</option>
+          <option value="0">Domingo</option>
+        </select>
+      </div>
+    </div>
+    <div class="ig">
+      <div class="lbl">Ventana de tiempo para hacerla</div>
+      <div class="trow">
+        <div class="ig" style="flex:1"><div class="lbl">Desde</div><input class="inp" id="at-s" type="time" value="09:00"></div>
+        <div class="ig" style="flex:1"><div class="lbl">Hasta</div><input class="inp" id="at-e" type="time" value="13:00"></div>
+      </div>
+    </div>
+    <button class="btn btn-p" onclick="doSaveTask()">Guardar tarea ✓</button>
+    <button class="btn btn-o mt8" onclick="closeMod('m-add')">Cancelar</button>
+  </div>
+</div>
+ 
+<!-- BOTTOM NAV -->
+<nav id="bnav">
+  <button class="nb act" id="nb-home" onclick="nav('home')">
+    <span class="ni">🏠</span><span class="nl">Inicio</span>
+  </button>
+  <button class="nb" id="nb-house" onclick="nav('house')">
+    <span class="ni">👥<span class="ndot" id="ndot-house"></span></span>
+    <span class="nl">Hogar</span>
+  </button>
+  <button class="nb" id="nb-admin" onclick="nav('admin')" style="display:none">
+    <span class="ni">📋</span><span class="nl">Tareas</span>
+  </button>
+  <button class="nb" id="nb-history" onclick="nav('history')">
+    <span class="ni">📊</span><span class="nl">Historial</span>
+  </button>
+  <button class="nb" id="nb-profile" onclick="nav('profile')">
+    <span class="ni" id="ni-prof">👤</span><span class="nl">Perfil</span>
+  </button>
+</nav>
+ 
+<script>
+// ══ CONSTANTS ══
+const COLORS=['#2D6A4F','#E63946','#2176AE','#7B5EA7','#C77B3D','#C75B8A'];
+const DAYS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+ 
+// ══ DB ══
+let DB={households:[],session:null};
+let TMP={name:'',color:COLORS[0]};
+ 
+function save(){localStorage.setItem('mc2',JSON.stringify(DB))}
+function load(){try{const r=localStorage.getItem('mc2');if(r)DB=JSON.parse(r)}catch(e){}}
+ 
+// ══ HELPERS ══
+function uid(){return Math.random().toString(36).slice(2)+Date.now().toString(36).slice(-3)}
+function rcode(){const c='ABCDEFGHJKLMNPQRSTUVWXYZ';return[0,1,2,3].map(()=>c[Math.floor(Math.random()*c.length)]).join('')}
+function H(){return DB.session?DB.households.find(h=>h.id===DB.session.hid)||null:null}
+function U(){const h=H();return h&&DB.session?h.members.find(m=>m.id===DB.session.uid)||null:null}
+function mem(h,id){return h.members.find(m=>m.id===id)}
+function ini(n){return n.trim().split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)}
+function wkey(){
+  const d=new Date(),j=new Date(d.getFullYear(),0,1);
+  return d.getFullYear()+'-'+Math.ceil(((d-j)/86400000+j.getDay()+1)/7)
+}
+function wdates(){
+  const n=new Date(),dy=n.getDay(),m=new Date(n);
+  m.setDate(n.getDate()-(dy===0?6:dy-1));
+  return[0,1,2,3,4,5,6].map(i=>{const d=new Date(m);d.setDate(m.getDate()+i);return d});
+}
+function fmtT(t){
+  if(!t)return'';const[h,m]=t.split(':');const hr=parseInt(h);
+  return`${hr%12||12}:${m}${hr>=12?'pm':'am'}`
+}
+function missed(t){
+  if(t.status!=='pending')return false;
+  const now=new Date(),wd=wdates(),td=wd.find(d=>d.getDay()===parseInt(t.day));
+  if(!td)return false;
+  const[eh,em]=t.we.split(':').map(Number),dl=new Date(td);
+  dl.setHours(eh,em,0,0);return now>dl
+}
+ 
+// ══ ROUTER ══
+function go(id){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  const main=['s-home','s-house','s-admin','s-history','s-profile'];
+  document.getElementById('bnav').classList.toggle('on',main.includes(id));
+}
+function nav(tab){
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('act'));
+  const btn=document.getElementById('nb-'+tab);
+  if(btn)btn.classList.add('act');
+  go('s-'+tab);
+  if(tab==='home')rHome();
+  if(tab==='house')rHouse();
+  if(tab==='admin')rAdmin();
+  if(tab==='history')rHist();
+  if(tab==='profile')rProf();
+}
+ 
+// ══ ONBOARDING ══
+function buildCGrid(){
+  document.getElementById('cgrid').innerHTML=COLORS.map((c,i)=>
+    `<div class="cc${i===0?' sel2':''}" style="background:${c}" onclick="pickColor('${c}',this)"></div>`
+  ).join('');
+}
+function pickColor(c,el){
+  TMP.color=c;
+  document.querySelectorAll('.cc').forEach(x=>x.classList.remove('sel2'));
+  el.classList.add('sel2');
+}
+function chkName(){
+  const v=document.getElementById('inp-name').value.trim();
+  document.getElementById('btn-name').classList.toggle('dis',v.length<2);
+}
+function doSaveName(){
+  TMP.name=document.getElementById('inp-name').value.trim();
+  if(DB._autojoin){
+    const h=DB.households.find(x=>x.id===DB._autojoin);
+    delete DB._autojoin;
+    if(h){_joinH(h);return}
+  }
+  go('s-choice');
+}
+function chkHName(){
+  const v=document.getElementById('inp-hname').value.trim();
+  document.getElementById('btn-create').classList.toggle('dis',v.length<2);
+}
+function doCreate(){
+  const name=document.getElementById('inp-hname').value.trim();
+  const uid2=uid(),hid=uid();
+  const member={id:uid2,name:TMP.name,color:TMP.color};
+  const h={id:hid,name,code:rcode(),adminId:uid2,members:[member],tasks:[]};
+  DB.households.push(h);
+  DB.session={hid,uid:uid2};
+  save();enterApp();
+}
+function chkCode(){
+  const v=document.getElementById('inp-code').value.toUpperCase();
+  document.getElementById('inp-code').value=v;
+  document.getElementById('btn-join').classList.toggle('dis',v.length!==4);
+  document.getElementById('jerr').style.display='none';
+}
+function doJoin(){
+  const code=document.getElementById('inp-code').value.toUpperCase();
+  const h=DB.households.find(x=>x.code===code);
+  if(!h){document.getElementById('jerr').style.display='block';return}
+  _joinH(h);
+}
+function _joinH(h){
+  const id=uid();
+  h.members.push({id,name:TMP.name,color:TMP.color});
+  DB.session={hid:h.id,uid:id};
+  save();enterApp();
+}
+function enterApp(){
+  const h=H(),u=U();
+  document.getElementById('nb-admin').style.display=h.adminId===u.id?'':'none';
+  nav('home');
+}
+ 
+// ══ RENDER HOME ══
+function rHome(){
+  const h=H(),u=U();if(!h||!u)return;
+  const wk=wkey(),my=h.tasks.filter(t=>t.assigneeId===u.id&&t.weekKey===wk);
+  // update statuses
+  h.tasks.forEach(t=>{if(missed(t)&&t.status==='pending'){t.status='missed'}});
+  save();
+  document.getElementById('home-h1').textContent=`Hola, ${u.name.split(' ')[0]} 👋`;
+  const dn=my.filter(t=>t.status==='confirmed'||t.status==='done').length;
+  document.getElementById('home-sub').textContent=my.length?`${dn}/${my.length} completadas · ${h.name}`:`Bienvenido a ${h.name}`;
+  // dot
+  const pend=h.tasks.filter(t=>t.assigneeId!==u.id&&t.status==='done'&&!t.confirmedBy.some(c=>c.uid===u.id)&&t.weekKey===wk);
+  document.getElementById('ndot-house').classList.toggle('on',pend.length>0);
+  let html='';
+  if(pend.length>0){
+    html+=`<div class="alert" onclick="nav('house')">
+      <span style="font-size:20px">🔔</span>
+      <span class="alert-t">${pend.length} tarea${pend.length>1?'s':''}  esperan tu confirmación</span>
+      <span style="color:var(--r);font-size:18px">›</span>
+    </div>`;
+  }
+  const missed2=h.tasks.filter(t=>t.assigneeId!==u.id&&t.status==='missed'&&t.weekKey===wk);
+  if(missed2.length>0){
+    html+=`<div class="alert" style="background:#FFF3CD;cursor:default">
+      <span style="font-size:20px">⚠️</span>
+      <span class="alert-t" style="color:#8A5A00">${missed2.map(t=>{const m=mem(h,t.assigneeId);return(m?m.name:'?')+' no hizo: '+t.name}).join(' · ')}</span>
+    </div>`;
+  }
+  if(my.length===0){
+    html+=`<div class="empty"><div class="ei">🎉</div><p>No tienes tareas<br>asignadas esta semana</p></div>`;
+    document.getElementById('home-cnt').innerHTML=html;return;
+  }
+  const ord=[1,2,3,4,5,6,0],wd=wdates(),tod=new Date().getDay();
+  ord.forEach(dy=>{
+    const dt=my.filter(t=>parseInt(t.day)===dy);if(!dt.length)return;
+    const isT=dy===tod;
+    const dateObj=wd.find(d=>d.getDay()===dy);
+    const ds=dateObj?dateObj.toLocaleDateString('es-MX',{day:'numeric',month:'short'}):'';
+    html+=`<div class="ds">
+      <div class="dlbl${isT?' hoy':''}">${DAYS[dy]}${ds?' '+ds:''}${isT?' · Hoy':''}</div>
+      <div class="crd">${dt.map(t=>trow(t,h,true)).join('')}</div>
+    </div>`;
+  });
+  document.getElementById('home-cnt').innerHTML=html;
+}
+ 
+function trow(t,h,own){
+  const m=mem(h,t.assigneeId);
+  let cc='',badge='',bclass='';
+  if(t.status==='confirmed'){cc='done';badge='Confirmada';bclass='bg-g'}
+  else if(t.status==='done'){cc='wc';badge='Por confirmar';bclass='bg-y'}
+  else if(t.status==='missed'){cc='ms';badge='No se hizo';bclass='bg-r'}
+  else{cc='';badge=`${fmtT(t.ws)}–${fmtT(t.we)}`;bclass='bg-p'}
+  const ic=t.status==='done'||t.status==='confirmed'?'✓':t.status==='missed'?'✕':'';
+  return`<div class="tr" onclick="openTask('${t.id}')">
+    <div class="tcheck ${cc}">${ic}</div>
+    <div class="ti2">
+      <div class="tn${t.status==='confirmed'?' s':''}">${t.name}</div>
+      <div class="tmr">
+        <span class="tt">${t.area}</span>
+        ${!own&&m?`<span class="tt">·</span><span class="mav" style="background:${m.color}">${ini(m.name)}</span><span class="tt">${m.name}</span>`:''}
+      </div>
+    </div>
+    <span class="badge ${bclass}">${badge}</span>
+    <span class="chev">›</span>
+  </div>`;
+}
+ 
+// ══ TASK DETAIL ══
+function openTask(tid){
+  const h=H(),u=U(),t=h.tasks.find(x=>x.id===tid);if(!t)return;
+  const m=mem(h,t.assigneeId);
+  const isOwn=t.assigneeId===u.id,isAdm=h.adminId===u.id;
+  let stag='';
+  if(t.status==='confirmed')stag=`<span class="tag" style="background:var(--gp);color:var(--g2)">✓ Confirmada</span>`;
+  else if(t.status==='done')stag=`<span class="tag" style="background:var(--yp);color:#A05020">⏳ Por confirmar</span>`;
+  else if(t.status==='missed')stag=`<span class="tag" style="background:var(--rp);color:var(--r)">✗ No se hizo</span>`;
+  else stag=`<span class="tag" style="background:var(--gp);color:var(--g2)">⏰ Pendiente</span>`;
+  let votes='';
+  if(t.confirmedBy&&t.confirmedBy.length){
+    votes=`<div class="div"></div><div style="font-size:12px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Confirmaciones</div>`;
+    votes+=t.confirmedBy.map(v=>{
+      const vt=mem(h,v.uid);
+      return`<div class="vi"><span style="font-size:18px">${v.ok?'✅':'❌'}</span><span style="flex:1">${vt?vt.name:'?'}</span><span style="font-size:12px;color:var(--t3)">${new Date(v.at).toLocaleDateString('es-MX',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div>`;
+    }).join('');
+  }
+  let acts='';
+  if(isOwn&&t.status==='pending'){
+    acts=`<button class="btn btn-p mt16" onclick="doMark('${t.id}')">✓ Marcar como hecha</button>`;
+  }
+  if(!isOwn&&t.status==='done'&&!t.confirmedBy.some(c=>c.uid===u.id)){
+    acts+=`<div class="mt16" style="font-size:14px;font-weight:600;margin-bottom:6px">¿${m?m.name:'Esta persona'} la hizo?</div>
+    <div class="cbrow">
+      <button class="btn btn-p" onclick="doConfirm('${t.id}',true)">👍 Sí la hizo</button>
+      <button class="btn btn-d" onclick="doConfirm('${t.id}',false)">👎 No la hizo</button>
+    </div>`;
+  }
+  if(isAdm){
+    acts+=`<button class="btn btn-o mt8" style="color:var(--r);border-color:var(--r)" onclick="doDelete('${t.id}')">Eliminar tarea</button>`;
+  }
+  document.getElementById('m-task-body').innerHTML=`
+    <div class="mtitle">${t.name}</div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <div class="av" style="width:40px;height:40px;background:${m?m.color:'#888'}">${m?ini(m.name):'?'}</div>
+      <div><div style="font-size:15px;font-weight:600">${m?m.name:'?'}</div><div style="font-size:13px;color:var(--t2)">${t.area}</div></div>
+      <div style="margin-left:auto">${stag}</div>
+    </div>
+    <div style="background:var(--bg);border-radius:var(--brs);padding:12px 14px;font-size:13px;color:var(--t2);line-height:2">
+      <div>📅 <b>${DAYS[parseInt(t.day)]}</b></div>
+      <div>🕐 <b>${fmtT(t.ws)} – ${fmtT(t.we)}</b></div>
+    </div>
+    ${votes}${acts}`;
+  document.getElementById('m-task').classList.add('on');
+}
+function doMark(tid){
+  const h=H(),t=h.tasks.find(x=>x.id===tid);if(!t)return;
+  t.status='done';t.doneAt=new Date().toISOString();
+  save();closeMod('m-task');rHome();
+}
+function doConfirm(tid,ok){
+  const h=H(),u=U(),t=h.tasks.find(x=>x.id===tid);if(!t)return;
+  if(!t.confirmedBy)t.confirmedBy=[];
+  t.confirmedBy.push({uid:u.id,ok,at:new Date().toISOString()});
+  const others=h.members.filter(m=>m.id!==t.assigneeId);
+  if(t.confirmedBy.length>=Math.ceil(others.length/2)){
+    const yes=t.confirmedBy.filter(v=>v.ok).length;
+    t.status=yes>=t.confirmedBy.length/2?'confirmed':'missed';
+  }
+  save();closeMod('m-task');rHome();
+}
+function doDelete(tid){
+  const h=H();h.tasks=h.tasks.filter(t=>t.id!==tid);
+  save();closeMod('m-task');rAdmin();
+}
+ 
+// ══ RENDER HOUSE ══
+function rHouse(){
+  const h=H(),u=U(),wk=wkey();
+  document.getElementById('house-h1').textContent=h.name;
+  document.getElementById('house-sub').textContent=`${h.members.length} integrantes`;
+  h.tasks.forEach(t=>{if(missed(t)&&t.status==='pending')t.status='missed'});save();
+  const pend=h.tasks.filter(t=>t.assigneeId!==u.id&&t.status==='done'&&!t.confirmedBy.some(c=>c.uid===u.id)&&t.weekKey===wk);
+  const ms2=h.tasks.filter(t=>t.status==='missed'&&t.weekKey===wk);
+  let html='';
+  if(pend.length>0){
+    html+=`<div class="slbl">Esperan tu confirmación</div><div class="crd" style="margin-bottom:16px">`;
+    html+=pend.map(t=>trow(t,h,false)).join('');html+='</div>';
+  }
+  if(ms2.length>0){
+    html+=`<div class="alert" style="cursor:default"><span style="font-size:20px">⚠️</span><span class="alert-t">${ms2.length} tarea${ms2.length>1?'s no se hicieron':' no se hizo'} a tiempo</span></div>`;
+  }
+  html+=`<div class="slbl">Integrantes</div><div class="crd" style="margin-bottom:16px">`;
+  h.members.forEach(m=>{
+    const mt=h.tasks.filter(t=>t.assigneeId===m.id&&t.weekKey===wk);
+    const dn=mt.filter(t=>t.status==='confirmed'||t.status==='done').length;
+    const pc=mt.length?Math.round(dn/mt.length*100):0;
+    html+=`<div class="mcrd">
+      <div class="av" style="width:42px;height:42px;background:${m.color}">${ini(m.name)}</div>
+      <div class="mi2">
+        <div class="mn">${m.name}${m.id===h.adminId?' 👑':''}</div>
+        <div class="ms2">${dn}/${mt.length} tareas esta semana</div>
+      </div>
+      <div class="mpct">${pc}%</div>
+    </div>`;
+  });
+  html+='</div>';
+  const all=h.tasks.filter(t=>t.weekKey===wk);
+  if(all.length){
+    html+=`<div class="slbl">Todas las tareas</div><div class="crd">${all.map(t=>trow(t,h,false)).join('')}</div>`;
+  }
+  document.getElementById('house-cnt').innerHTML=html;
+}
+ 
+// ══ RENDER ADMIN ══
+function rAdmin(){
+  const h=H(),wk=wkey(),wt=h.tasks.filter(t=>t.weekKey===wk);
+  let html='';
+  if(!wt.length){
+    html=`<div class="empty"><div class="ei">📋</div><p>No hay tareas esta semana.<br>Toca <b>+</b> para agregar.</p></div>`;
+  }else{
+    html=`<div class="crd">`;
+    wt.forEach(t=>{
+      const m=mem(h,t.assigneeId);
+      html+=`<div class="ar">
+        <div class="av" style="width:36px;height:36px;background:${m?m.color:'#888'}">${m?ini(m.name):'?'}</div>
+        <div class="ai">
+          <div class="an">${t.name}</div>
+          <div class="am">${m?m.name:'?'} · ${DAYS[parseInt(t.day)]} · ${fmtT(t.ws)}–${fmtT(t.we)}</div>
+        </div>
+        <button class="del" onclick="doDelete('${t.id}')">✕</button>
+      </div>`;
+    });
+    html+='</div>';
+  }
+  document.getElementById('admin-cnt').innerHTML=html;
+}
+function openAddTask(){
+  const h=H();
+  document.getElementById('at-who').innerHTML=h.members.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');
+  document.getElementById('at-name').value='';
+  document.getElementById('m-add').classList.add('on');
+}
+function doSaveTask(){
+  const name=document.getElementById('at-name').value.trim();if(!name)return;
+  const h=H();
+  h.tasks.push({
+    id:uid(),name,area:document.getElementById('at-area').value,
+    assigneeId:document.getElementById('at-who').value,
+    day:document.getElementById('at-day').value,
+    ws:document.getElementById('at-s').value,
+    we:document.getElementById('at-e').value,
+    weekKey:wkey(),status:'pending',doneAt:null,confirmedBy:[]
+  });
+  save();closeMod('m-add');rAdmin();
+}
+ 
+// ══ RENDER HIST ══
+function rHist(){
+  const h=H(),wk=wkey(),wt=h.tasks.filter(t=>t.weekKey===wk);
+  document.getElementById('hist-sub').textContent=`Semana actual · ${h.name}`;
+  const tot=wt.length,dn=wt.filter(t=>t.status==='confirmed'||t.status==='done').length;
+  const cf=wt.filter(t=>t.status==='confirmed').length,ms=wt.filter(t=>t.status==='missed').length;
+  const pc=tot?Math.round(dn/tot*100):0;
+  let html=`<div class="sgrid">
+    <div class="sc"><div class="sn" style="color:var(--g2)">${pc}%</div><div class="sl">Completadas</div></div>
+    <div class="sc"><div class="sn">${tot}</div><div class="sl">Total tareas</div></div>
+    <div class="sc"><div class="sn" style="color:var(--g3)">${cf}</div><div class="sl">Confirmadas</div></div>
+    <div class="sc"><div class="sn" style="color:var(--r)">${ms}</div><div class="sl">No hechas</div></div>
+  </div>
+  <div class="slbl">Por persona</div><div class="crd" style="margin-bottom:16px">`;
+  h.members.forEach(m=>{
+    const mt=wt.filter(t=>t.assigneeId===m.id);
+    const md=mt.filter(t=>t.status==='confirmed'||t.status==='done').length;
+    const mp=mt.length?Math.round(md/mt.length*100):0;
+    html+=`<div style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-top:1px solid #F0F0EA">
+      <div class="av" style="width:36px;height:36px;background:${m.color}">${ini(m.name)}</div>
+      <div style="flex:1">
+        <div style="font-size:14px;font-weight:600;margin-bottom:6px">${m.name}</div>
+        <div class="hbw"><div class="hb" style="width:${mp}%;background:${m.color}"></div></div>
+      </div>
+      <div style="font-size:15px;font-weight:800;color:var(--t1);min-width:42px;text-align:right">${mp}%</div>
+    </div>`;
+  });
+  html+='</div>';
+  const log=wt.filter(t=>t.doneAt).sort((a,b)=>new Date(b.doneAt)-new Date(a.doneAt));
+  if(log.length){
+    html+=`<div class="slbl">Registro de actividad</div><div class="crd">`;
+    log.forEach(t=>{
+      const m=mem(h,t.assigneeId);
+      html+=`<div class="ar">
+        <div class="av" style="width:32px;height:32px;background:${m?m.color:'#888'}">${m?ini(m.name):'?'}</div>
+        <div class="ai">
+          <div class="an">${t.name}</div>
+          <div class="am">${m?m.name:'?'} · ${new Date(t.doneAt).toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>
+        </div>
+        <span style="font-size:18px">${t.status==='confirmed'?'✅':t.status==='done'?'⏳':'❌'}</span>
+      </div>`;
+    });
+    html+='</div>';
+  }
+  document.getElementById('hist-cnt').innerHTML=html;
+}
+ 
+// ══ RENDER PROFILE ══
+function rProf(){
+  const h=H(),u=U(),isAdm=h.adminId===u.id;
+  let html=`<div class="pcrd">
+    <div class="av" style="width:56px;height:56px;font-size:20px;background:${u.color}">${ini(u.name)}</div>
+    <div>
+      <div style="font-size:20px;font-weight:800">${u.name}</div>
+      <div style="font-size:13px;color:var(--t2);margin-top:4px">${isAdm?'👑 Administrador':'Integrante'} · ${h.name}</div>
+    </div>
+  </div>
+  <div class="pcode">
+    <div style="font-size:11px;font-weight:700;color:var(--g2);text-transform:uppercase;letter-spacing:.08em">Código para invitar</div>
+    <div class="code">${h.code}</div>
+    <p>Compártelo para que se unan al hogar</p>
+  </div>
+  <div class="slbl">Cambiar de usuario</div>
+  <div class="crd" style="margin-bottom:14px">`;
+  h.members.forEach(m=>{
+    html+=`<div class="urow${m.id===u.id?' act':''}" onclick="switchU('${m.id}')">
+      <div class="av" style="width:38px;height:38px;background:${m.color}">${ini(m.name)}</div>
+      <div style="flex:1;font-size:15px;font-weight:600">${m.name}${m.id===h.adminId?' 👑':''}</div>
+      ${m.id===u.id?'<span style="font-size:12px;font-weight:700;color:var(--g2)">Activo</span>':''}
+    </div>`;
+  });
+  html+='</div>';
+  html+=`<button class="btn btn-o" onclick="addUser()">+ Agregar nuevo integrante</button>`;
+  document.getElementById('prof-cnt').innerHTML=html;
+}
+function switchU(id){
+  DB.session.uid=id;save();
+  const h=H(),u=U();
+  document.getElementById('nb-admin').style.display=h.adminId===u.id?'':'none';
+  nav('home');
+}
+function addUser(){
+  DB._autojoin=DB.session.hid;save();
+  TMP={name:'',color:COLORS[0]};
+  document.getElementById('inp-name').value='';
+  buildCGrid();go('s-name');
+}
+ 
+// ══ MODAL ══
+function closeMod(id,e){
+  if(e&&e.target!==document.getElementById(id))return;
+  document.getElementById(id).classList.remove('on');
+}
+ 
+// ══ INIT ══
+function init(){
+  load();buildCGrid();
+  if(DB.session&&H()&&U()){
+    const h=H(),u=U();
+    document.getElementById('nb-admin').style.display=h.adminId===u.id?'':'none';
+    nav('home');
+  }else{
+    go('s-welcome');
+  }
+}
+init();
+</script>
+</body>
+</html>
+ 
